@@ -6,6 +6,13 @@ import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'] })
 
+// Add Thai font support
+const kanit = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-kanit'
+})
+
 export const metadata: Metadata = {
   title: 'E-commerce Profitability Calculator',
   description: 'Compare profitability across different e-commerce platforms',
@@ -33,7 +40,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} ${kanit.variable}`}>
         {children}
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Calculator } from 'lucide-react';
+import { motion } from 'framer-motion';
 import {
   ShopeeOptions,
   LazadaOptions,
@@ -72,26 +73,76 @@ const EcomProfitabilityCalculator = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-6 bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
-      <div className="bg-white rounded-2xl shadow-xl p-8">
-        <div className="flex items-center justify-between mb-8">
+    <motion.div 
+      className="max-w-7xl mx-auto p-6 bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8 }}
+    >
+      <motion.div 
+        className="bg-white rounded-2xl shadow-xl p-8"
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
+        <motion.div 
+          className="flex items-center justify-between mb-8"
+          initial={{ x: -20, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+        >
           <div className="flex items-center gap-3">
-            <Calculator className="w-8 h-8 text-blue-600" />
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, delay: 0.6, ease: "easeInOut" }}
+            >
+              <Calculator className="w-8 h-8 text-blue-600" />
+            </motion.div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-800">{t.title}</h1>
-              <p className="text-gray-600 mt-1">{t.subtitle}</p>
+              <motion.h1 
+                className="text-3xl font-bold text-gray-800"
+                initial={{ y: -10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.5 }}
+              >
+                {t.title}
+              </motion.h1>
+              <motion.p 
+                className="text-gray-600 mt-1"
+                initial={{ y: -10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.6 }}
+              >
+                {t.subtitle}
+              </motion.p>
             </div>
           </div>
-          <LanguageSwitcher
-            currentLanguage={language}
-            onLanguageChange={setLanguage}
-            t={{ language: t.language, thai: t.thai, english: t.english }}
-          />
-        </div>
+          <motion.div
+            initial={{ x: 20, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.7 }}
+          >
+            <LanguageSwitcher
+              currentLanguage={language}
+              onLanguageChange={setLanguage}
+              t={{ language: t.language, thai: t.thai, english: t.english }}
+            />
+          </motion.div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <motion.div 
+          className="grid grid-cols-1 lg:grid-cols-4 gap-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+        >
           {/* Input Section */}
-          <div className="lg:col-span-1 space-y-6">
+          <motion.div 
+            className="lg:col-span-1 space-y-6"
+            initial={{ x: -30, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.0 }}
+          >
             <ProductDetailsForm
               productPrice={productPrice}
               productCost={productCost}
@@ -164,10 +215,15 @@ const EcomProfitabilityCalculator = () => {
                 flashSaleAndBrands: t.flashSaleAndBrands
               }}
             />
-          </div>
+          </motion.div>
 
           {/* Results Section */}
-          <div className="lg:col-span-3">
+          <motion.div 
+            className="lg:col-span-3"
+            initial={{ x: 30, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
+          >
             <BestPlatformHighlight results={results} language={language} orderQuantity={orderQuantity} />
             <BusinessIntelligence 
               results={results}
@@ -227,10 +283,10 @@ const EcomProfitabilityCalculator = () => {
                 platformAdvantages: t.platformAdvantages
               }}
             />
-          </div>
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 };
 
